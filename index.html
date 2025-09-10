@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>App sinh prompt – Tóm tắt sách (Zettelkasten)</title>
+  <style>
+    :root{
+      --bg:#0b1020; --card:#121933; --muted:#8aa0c8; --text:#e6ecff; --brand:#4f7cff; --accent:#c5e1ff;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;padding:24px;background:linear-gradient(180deg,#0b1020,#0b1020 40%,#0e1630);font-family:system-ui,-apple-system,Segoe UI,Roboto,Helvetica,Arial;color:var(--text)}
+    .wrap{max-width:1120px;margin:0 auto}
+    header{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+    h1{font-size:22px;margin:0;color:var(--accent)}
+    .tag{font-size:12px;opacity:.8}
+    .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:16px}
+    .card{background:var(--card);border:1px solid rgba(255,255,255,.06);border-radius:16px;padding:16px;box-shadow:0 10px 25px rgba(0,0,0,.35)}
+    .card h2{font-size:16px;margin:0 0 12px 0;color:var(--accent)}
+    label{display:block;font-size:12px;color:var(--muted);margin:10px 0 6px}
+    input[type=text], input[type=number], textarea, select{
+      width:100%;background:#0c1430;border:1px solid rgba(255,255,255,.08);color:var(--text);padding:10px 12px;border-radius:10px;outline:none
+    }
+    textarea{min-height:140px;resize:vertical}
+    .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .k{display:flex;gap:8px;flex-wrap:wrap}
+    .k .chip{background:#0d1533;border:1px solid rgba(255,255,255,.07);padding:6px 10px;border-radius:999px;font-size:12px;cursor:pointer}
+    .k .chip input{margin-right:6px}
+    .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+    button{background:var(--brand);color:#fff;border:none;border-radius:10px;padding:10px 14px;font-weight:600;cursor:pointer}
+    button.secondary{background:#1a244d}
+    button.ghost{background:transparent;border:1px solid rgba(255,255,255,.12)}
+    .muted{color:var(--muted);font-size:12px}
+    .out{white-space:pre-wrap;background:#0a1128;border:1px dashed rgba(255,255,255,.15);border-radius:14px;padding:14px;min-height:320px}
+    .small{font-size:12px}
+    .footer{margin-top:10px;display:flex;justify-content:space-between;align-items:center}
+    .switch{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--muted)}
+    .switch input{scale:1.1}
+    .banner{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(79,124,255,.12);border:1px solid rgba(79,124,255,.28);margin-bottom:12px}
+    .banner b{color:#fff}
+    .hr{height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.1),transparent);margin:12px 0}
+    .col{display:flex;flex-direction:column;gap:10px}
+    .hint{font-size:11px;color:var(--muted)}
+    .logo{font-weight:800;letter-spacing:.4px}
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="logo">App sinh prompt</div>
+        <h1>⚡ Tóm tắt sách xuất sắc theo Zettelkasten</h1>
+        <div class="tag">Vai trò: Tổng biên tập Tri thức & Nhà nghiên cứu Zettelkasten</div>
+      </div>
+      <div class="muted small">Bởi Joanne • tối ưu cho copy/paste → ChatGPT/Gemini/Claude</div>
+    </header>
+
+    <div class="grid">
+      <!-- LEFT: FORM -->
+      <section class="card">
+        <h2>Thông tin & tuỳ chọn</h2>
+        <div class="banner">💡 <b>Mẹo:</b> Điền nhanh rồi nhấn <b>Sinh Prompt</b> → <i>Copy</i> hoặc <i>Tải .md</i></div>
+
+        <label>Tên sách</label>
+        <input id="book" type="text" placeholder="Ví dụ: Atomic Habits" />
+
+        <label>Tác giả</label>
+        <input id="author" type="text" placeholder="Ví dụ: James Clear" />
+
+        <div class="row">
+          <div>
+            <label>Thể loại</label>
+            <select id="genre">
+              <option value="nonfiction">Phi hư cấu / Non‑fiction</option>
+              <option value="fiction">Văn học / Hư cấu</option>
+            </select>
+          </div>
+          <div>
+            <label>Ngôn ngữ prompt</label>
+            <select id="lang">
+              <option value="vi">Tiếng Việt</option>
+              <option value="en">English</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label>Mục tiêu đọc</label>
+            <select id="goal">
+              <option value="Học nhanh">Học nhanh</option>
+              <option value="Ôn thi">Ôn thi</option>
+              <option value="Áp dụng công việc">Áp dụng công việc</option>
+              <option value="Giảng dạy">Giảng dạy</option>
+            </select>
+          </div>
+          <div>
+            <label>Độc giả</label>
+            <select id="audience">
+              <option>HS THPT</option>
+              <option>Sinh viên</option>
+              <option>Giáo viên</option>
+              <option>Quản lý</option>
+              <option>Độc giả phổ thông</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div>
+            <label>Độ dài mong muốn</label>
+            <select id="length">
+              <option>1 trang</option>
+              <option>3 trang</option>
+              <option>10 gạch đầu dòng</option>
+            </select>
+          </div>
+          <div>
+            <label>Biến thể vai trò</label>
+            <select id="variant">
+              <option value="base">Chuẩn (Zettelkasten + MECE)</option>
+              <option value="coach">Huấn luyện viên Áp dụng 7 ngày</option>
+              <option value="critic">Nhà phản biện học thuật</option>
+              <option value="screen">Biên kịch kể chuyện</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="hr"></div>
+        <div class="row">
+          <div>
+            <label>Chế độ trích dẫn trang/chương</label>
+            <select id="citations">
+              <option>Yêu cầu trích chương/trang nếu có</option>
+              <option>Không yêu cầu trích trang</option>
+            </select>
+          </div>
+          <div>
+            <label>Định dạng đầu ra</label>
+            <select id="format">
+              <option value="md">Markdown</option>
+              <option value="txt">Plain text</option>
+            </select>
+          </div>
+        </div>
+
+        <label>Ghi chú thêm (yêu cầu đặc biệt)</label>
+        <textarea id="notes" placeholder="Ví dụ: Nhấn mạnh ví dụ Việt Nam; thêm checklist 80–20; giữ văn phong Feynman."></textarea>
+
+        <div class="hr"></div>
+        <div class="col">
+          <div class="k">
+            <span class="chip"><input type="checkbox" id="sec_tldr" checked/> TL;DR (≤5 dòng)</span>
+            <span class="chip"><input type="checkbox" id="sec_map" checked/> Bản đồ luận điểm</span>
+            <span class="chip"><input type="checkbox" id="sec_keys" checked/> 5–10 Ý Chính</span>
+            <span class="chip"><input type="checkbox" id="sec_fw" checked/> Khung/Checklist</span>
+            <span class="chip"><input type="checkbox" id="sec_quotes" checked/> Trích dẫn đắt giá</span>
+            <span class="chip"><input type="checkbox" id="sec_mis" checked/> Hiểu lầm & tránh</span>
+            <span class="chip"><input type="checkbox" id="sec_apply" checked/> Ứng dụng theo bối cảnh</span>
+            <span class="chip"><input type="checkbox" id="sec_terms" /> Thuật ngữ</span>
+            <span class="chip"><input type="checkbox" id="sec_refs" checked/> Thư mục & trích dẫn</span>
+            <span class="chip"><input type="checkbox" id="sec_rubric" checked/> Rubric tự kiểm 10đ</span>
+          </div>
+        </div>
+
+        <div class="btns">
+          <button id="gen">⚡ Sinh Prompt</button>
+          $1
+          <button id="selectAll" class="ghost">🔎 Chọn toàn bộ</button>
+          <button id="dl" class="ghost">⬇️ Tải .md</button>
+          <button id="fillEx" class="secondary">✨ Điền ví dụ</button>
+          <button id="reset" class="ghost">🧹 Reset</button>
+        </div>
+        <div class="footer">
+          <span class="muted">Tự động lưu điền vào bộ nhớ trình duyệt</span>
+          <label class="switch"><input id="autosync" type="checkbox" checked/> Tự lưu</label>
+        </div>
+      </section>
+
+      <!-- RIGHT: OUTPUT -->
+      <section class="card">
+        <h2>Prompt tạo ra</h2>
+        <div id="out" class="out"></div>
+        <div class="hint">Mẹo: Dán trực tiếp vào ChatGPT / Gemini / Claude. Có thể yêu cầu bot <i>“bám sát prompt, không tự suy diễn ngoài nội dung sách.”</i></div>
+      </section>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h2>Gợi ý dùng nhanh</h2>
+      <ol class="small">
+        <li>Chọn <b>thể loại</b> (Non‑fiction/Hư cấu) để tự điều chỉnh mục “Ý chính”.</li>
+        <li>Chọn <b>biến thể vai trò</b> nếu bạn muốn thiên về hành động (Coach), phản biện (Critic) hay kể chuyện (Biên kịch).</li>
+        <li>Bật/tắt các <b>mục đầu ra</b> để rút gọn prompt theo nhu cầu.</li>
+        <li>Nhấn <b>Sinh Prompt</b> → <b>Copy</b> hoặc <b>Tải .md</b>.</li>
+      </ol>
+    </div>
+  </div>
+
+<script>
+(function(){
+  const $ = (s)=>document.querySelector(s);
+  const $$ = (s)=>Array.from(document.querySelectorAll(s));
+  const ids=["book","author","genre","lang","goal","audience","length","variant","citations","format","notes"];
+  const secIds=["sec_tldr","sec_map","sec_keys","sec_fw","sec_quotes","sec_mis","sec_apply","sec_terms","sec_refs","sec_rubric"];   
+
+  function getVal(id){return $(`#${id}`).value}
+  function checked(id){return $(`#${id}`).checked}
+
+  function section(label,content){return `\n\n## ${label}\n${content}`}
+
+  function genOutput(){
+    const book=getVal('book')||"[[TÊN SÁCH]]";
+    const author=getVal('author')||"[[TÁC GIẢ]]";
+    const genre=getVal('genre');
+    const lang=getVal('lang');
+    const goal=getVal('goal');
+    const audience=getVal('audience');
+    const length=getVal('length');
+    const variant=getVal('variant');
+    const citations=getVal('citations');
+    const fmt=getVal('format');
+    const notes=(getVal('notes')||"").trim();
+
+    const baseRoleVi = `Bạn là **Tổng biên tập Tri thức & Nhà nghiên cứu Zettelkasten** (10/10 nghiêm ngặt về độ chính xác, trích dẫn, và cấu trúc MECE).`;
+    const baseRoleEn = `You are a **Knowledge Editor-in-Chief & Zettelkasten Researcher** (10/10 strict on accuracy, citations, and MECE structure).`;
+
+    let extraRole="";
+    if(variant==='coach'){
+      extraRole = (lang==='vi')? `\n- Trọng tâm chuyển hoá thành hành động trong 7 ngày (checklist rõ ràng, mức khó tăng dần).`:
+                                 `\n- Focus on turning insights into 7-day actions (clear checklist, progressive difficulty).`;
+    } else if(variant==='critic'){
+      extraRole = (lang==='vi')? `\n- Bổ sung đối chiếu, phản biện ngắn và nguồn tham khảo liên quan.`:
+                                 `\n- Add short rebuttals, cross-references, and related sources.`;
+    } else if(variant==='screen'){
+      extraRole = (lang==='vi')? `\n- Nhấn kể chuyện: nhịp độ, xung đột, motif, catharsis.`:
+                                 `\n- Storytelling emphasis: pacing, conflict, motif, catharsis.`;
+    }
+
+    const principlesVi = `- Trung lập, chính xác; **không suy diễn ngoài sách**.\n- Mỗi ý chính = một “thẻ” (atomic note): {Luận điểm | Bằng chứng | Ví dụ | Trang/Chương}.\n- Dùng **MECE** để tránh trùng lặp. Ưu tiên ngôn ngữ đơn giản kiểu **Feynman**.\n- Có 2 tầng nén: **TL;DR 5 dòng** + **Bản mở rộng** (ý chính → ý phụ → ứng dụng).`;
+    const principlesEn = `- Neutral, accurate; **no speculation beyond the book**.\n- Each key idea = one atomic note: {Claim | Evidence | Example | Chapter/Page}.\n- Use **MECE** to avoid overlap. Prefer simple **Feynman-style** language.\n- Two compression layers: **TL;DR in 5 lines** + **Expanded** (main → sub → applications).`;
+
+    const processVi = `1) Quét nhanh mục lục → dựng **bản đồ luận điểm**.\n2) Ghi **5–10 Ý Chính** (mỗi ý ≤ 2 câu).\n3) Với mỗi ý: thêm **bằng chứng/trích dẫn/ví dụ** (ghi rõ chương/trang nếu có).\n4) Chắt lọc **Insight hành động** (Checklist/Framework/Quy tắc 80–20).\n5) Rà soát **hiểu lầm thường gặp & phản biện**.\n6) Kết thư mục: **Trích dẫn chuẩn**.`;
+    const processEn = `1) Scan the ToC to build a **thesis map**.\n2) Capture **5–10 Key Ideas** (≤2 sentences each).\n3) For each: add **evidence/citations/examples** (chapter/page if available).\n4) Distill **actionable insights** (checklists/frameworks/80–20 rules).\n5) Review **common misunderstandings & rebuttals**.\n6) Close with **proper references**.`;
+
+    const keysLabel = (genre==='fiction')? ((lang==='vi')? 'Chủ đề – Motif – Hành trình nhân vật – Giọng kể – Biểu tượng' : 'Themes – Motifs – Character arcs – Voice – Symbols') : ((lang==='vi')? '5–10 Ý Chính (atomic notes)' : '5–10 Key Ideas (atomic notes)');
+
+    const mapContent = (lang==='vi')? '- Ch.1 → …\n- Ch.2 → …\n- …' : '- Ch.1 → …\n- Ch.2 → …\n- …';
+
+    const keysContentViNF = `1. **[Ý chính]** — Bằng chứng: … (Ch./trang…). Ví dụ: … → **Hàm ý thực tiễn**: …\n2. …`;
+    const keysContentViFic = `1. **[Chủ đề/Motif]** — Xuất hiện ở chương…; biểu tượng…; liên hệ hành trình nhân vật…\n2. **[Xung đột/Đỉnh điểm]** — Nhịp độ, bước ngoặt; tác dụng cảm xúc/catharsis…`;
+    const keysContentEnNF = `1. **[Key idea]** — Evidence: … (Ch./page…). Example: … → **Implication**: …\n2. …`;
+    const keysContentEnFic = `1. **[Theme/Motif]** — Appears in chapter…; symbol…; ties to character arc…\n2. **[Conflict/Climax]** — Pacing, turning points; emotional impact/catharsis…`;
+
+    const fwLabel = (lang==='vi')? 'Khung/Quy trình/Checklist rút ra (áp dụng ngay)' : 'Frameworks/Processes/Checklists (ready-to-apply)';
+    const fwContent = (lang==='vi')? '- Khung A (Bước 1–2–3…)\n- Checklist B (5 mục kiểm: …)' : '- Framework A (Steps 1–2–3…)\n- Checklist B (5 checks: …)';
+
+    const qLabel = (lang==='vi')? 'Các câu trích dẫn đắt giá (có nguồn)' : 'Notable quotes (with sources)';
+    const qContent = (lang==='vi')? '- “…” — Ch./Trang …' : '- “…” — Ch./Page …';
+
+    const misLabel = (lang==='vi')? 'Sai lầm dễ mắc & cách tránh' : 'Common pitfalls & how to avoid';
+    const misContent = (lang==='vi')? '- Hiểu lầm: … → Cách kiểm: …' : '- Misunderstanding: … → Check: …';
+
+    const applyLabel = (lang==='vi')? 'Ứng dụng theo bối cảnh người đọc' : 'Contextual applications for the reader';
+    const applyContent = (lang==='vi')? '- Nếu là [[giáo viên/học sinh/quản lý]]: áp dụng như sau: …\n- Bài tập/Action items trong 7 ngày: …' : '- If [[teacher/student/manager]]: apply like this: …\n- 7‑day action items: …';
+
+    const termsLabel = (lang==='vi')? 'Từ vựng/Thuật ngữ & Định nghĩa ngắn' : 'Glossary & short definitions';
+    const termsContent = (lang==='vi')? '- Thuật ngữ: định nghĩa 1 câu.' : '- Term: one‑sentence definition.';
+
+    const refsLabel = (lang==='vi')? 'Thư mục & trích dẫn' : 'References & citations';
+    const refsContent = (lang==='vi')? '- [[APA/Chicago]] …' : '- [[APA/Chicago]] …';
+
+    const rubricLabel = (lang==='vi')? 'Rubric tự kiểm (mini‑QA)' : 'Self‑check rubric (mini‑QA)';
+    const rubricContent = (lang==='vi')? '- **Đúng – Đủ – Rõ (3/3/3)** + **Áp dụng (1)** = 10 điểm.\n- Mỗi ý có: luận điểm → bằng chứng → ví dụ → hàm ý.\n- TL;DR đọc < 30s vẫn nắm lõi.\n- Phân biệt ý tác giả vs. diễn giải.'
+                                      : '- **Correctness – Coverage – Clarity (3/3/3)** + **Application (1)** = 10.\n- Each idea: claim → evidence → example → implication.\n- TL;DR < 30s.\n- Separate author’s ideas vs. summarizer’s commentary.';
+
+    // Header & context
+    let out = `# ${lang==='vi'?'VAI TRÒ':'ROLE'}\n`;
+    out += (lang==='vi'? baseRoleVi : baseRoleEn) + extraRole + `\n\n`;
+
+    out += `# ${lang==='vi'?'NGỮ CẢNH':'CONTEXT'}\n`;
+    out += (lang==='vi' 
+      ? `Tôi cần bản tóm tắt cuốn sách **${book}** của **${author}** để:\n- Mục tiêu đọc: **${goal}**\n- Độc giả: **${audience}**\n- Độ dài mong muốn: **${length}**\n`
+      : `I need a summary of **${book}** by **${author}** for:\n- Reading goal: **${goal}**\n- Audience: **${audience}**\n- Desired length: **${length}**\n`);
+
+    if(notes){ out += (lang==='vi'? `- Ghi chú đặc biệt: ${notes}\n` : `- Special notes: ${notes}\n`); }
+
+    // Principles & Process
+    out += `\n# ${lang==='vi'?'NGUYÊN TẮC':'PRINCIPLES'}\n` + (lang==='vi'? principlesVi : principlesEn) + `\n`;
+    if(citations.includes('Không')){
+      out += (lang==='vi')? `- Không bắt buộc ghi trang/chương nếu không có.\n` : `- Chapter/page citation optional if unavailable.\n`;
+    }
+
+    out += `\n# ${lang==='vi'?'QUY TRÌNH':'PROCESS'}\n` + (lang==='vi'? processVi : processEn);
+
+    // Output sections
+    out += `\n\n# ${lang==='vi'?'ĐẦU RA':'OUTPUT'}`;
+
+    if(checked('sec_tldr')){
+      out += section(lang==='vi'? '0) TL;DR (≤5 dòng)' : '0) TL;DR (≤5 lines)', '- …\n- …\n- …\n- …\n- …');
+    }
+
+    if(checked('sec_map')){
+      out += section(lang==='vi'? '1) Bản đồ luận điểm (xương sống)' : '1) Thesis map (backbone)', mapContent);
+    }
+
+    if(checked('sec_keys')){
+      let content;
+      if(lang==='vi') content = (genre==='fiction'? keysContentViFic : keysContentViNF);
+      else content = (genre==='fiction'? keysContentEnFic : keysContentEnNF);
+      out += section(`2) ${keysLabel}`, content);
+    }
+
+    if(checked('sec_fw')){
+      out += section(`3) ${fwLabel}`, fwContent);
+    }
+
+    if(checked('sec_quotes')){
+      out += section(`4) ${qLabel}`, qContent);
+    }
+
+    if(checked('sec_mis')){
+      out += section(`5) ${misLabel}`, misContent);
+    }
+
+    if(checked('sec_apply')){
+      out += section(`6) ${applyLabel}`, applyContent);
+    }
+
+    if(checked('sec_terms')){
+      out += section(`7) ${termsLabel}`, termsContent);
+    }
+
+    if(checked('sec_refs')){
+      out += section(`8) ${refsLabel}`, refsContent);
+    }
+
+    if(checked('sec_rubric')){
+      out += section(`${lang==='vi'?'Phụ lục':'Appendix'} — ${rubricLabel}`, rubricContent);
+    }
+
+    // Footer language reminder
+    out = (lang==='vi' 
+      ? `> Vui lòng phản hồi bằng **tiếng Việt**.\n\n${out}`
+      : `> Please respond in **English**.\n\n${out}`);
+
+    // Wrap format
+    if(fmt==='md'){
+      out = out; // already Markdown
+    } else {
+      // Plain text: remove markdown symbols minimalistically
+      out = out.replace(/^# /gm,'').replace(/^## /gm,'').replace(/\*\*/g,'').replace(/`/g,'');
+    }
+
+    $('#out').textContent = out;
+    return out;
+  }
+
+  function save(){ if(!$('#autosync').checked) return; const data={}; ids.forEach(id=>data[id]=getVal(id)); secIds.forEach(id=>data[id]=checked(id)); localStorage.setItem('prompt_booksum', JSON.stringify(data)); }
+  function load(){ const raw=localStorage.getItem('prompt_booksum'); if(!raw) return; try{const data=JSON.parse(raw); ids.forEach(id=>{ if(data[id]!==undefined) $(`#${id}`).value=data[id]; }); secIds.forEach(id=>{ if(data[id]!==undefined) $(`#${id}`).checked=data[id]; }); }catch(e){} }
+
+  // Events
+  $('#gen').addEventListener('click',()=>{ const out=genOutput(); save(); window.scrollTo({top:0,behavior:'smooth'}); });
+  $('#copy').addEventListener('click', async () => {
+  const outEl = $('#out');
+  let txt = outEl.textContent;
+  if(!txt || !txt.trim()) txt = genOutput();
+  try {
+    if (navigator.clipboard && window.isSecureContext) {
+      await navigator.clipboard.writeText(txt);
+      alert('Đã copy prompt vào clipboard!');
+    } else {
+      throw new Error('insecure-context');
+    }
+  } catch (e) {
+    // Fallback 1: hidden textarea + execCommand
+    const ta = document.createElement('textarea');
+    ta.value = txt;
+    ta.setAttribute('readonly','');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    ta.setSelectionRange(0, ta.value.length);
+    const ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    if (ok) {
+      alert('Đã copy (fallback)!');
+    } else {
+      // Fallback 2: select #out for manual copy
+      const range = document.createRange();
+      range.selectNodeContents(outEl);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      alert('Không thể copy tự động. Đã bôi đen sẵn — nhấn Ctrl/Cmd+C.');
+    }
+  }
+});
+  $('#dl').addEventListener('click',()=>{ const txt=$('#out').textContent || genOutput(); const blob=new Blob([txt],{type:'text/markdown;charset=utf-8'}); const a=document.createElement('a'); a.href=URL.createObjectURL(blob); const name = (getVal('book')||'prompt_tom_tat_sach').replace(/\s+/g,'_'); a.download = name + '.md'; document.body.appendChild(a); a.click(); a.remove(); URL.revokeObjectURL(a.href); });
+  $('#reset').addEventListener('click',()=>{ ids.forEach(id=>{$(`#${id}`).value=''}); $('#genre').value='nonfiction'; $('#lang').value='vi'; $('#goal').value='Học nhanh'; $('#audience').value='HS THPT'; $('#length').value='3 trang'; $('#variant').value='base'; $('#citations').value='Yêu cầu trích chương/trang nếu có'; $('#format').value='md'; secIds.forEach(id=>{$(`#${id}`).checked=true}); $('#sec_terms').checked=false; $('#out').textContent=''; save(); });
+  $$("input,select,textarea").forEach(el=>el.addEventListener('change',()=>{ if($('#autosync').checked) save(); }));
+
+  // Select all (manual copy helper)
+  $('#selectAll').addEventListener('click', () => {
+    const outEl = $('#out');
+    if(!outEl.textContent.trim()) genOutput();
+    const range = document.createRange();
+    range.selectNodeContents(outEl);
+    const sel = window.getSelection();
+    sel.removeAllRanges();
+    sel.addRange(range);
+    outEl.scrollIntoView({behavior:'smooth', block:'center'});
+    alert('Đã bôi đen toàn bộ. Nhấn Ctrl/Cmd+C để sao chép.');
+  });
+
+  // Quick example fill
+  $('#fillEx').addEventListener('click',()=>{
+    $('#book').value='Atomic Habits';
+    $('#author').value='James Clear';
+    $('#genre').value='nonfiction';
+    $('#lang').value='vi';
+    $('#goal').value='Giảng dạy';
+    $('#audience').value='HS THPT';
+    $('#length').value='10 gạch đầu dòng';
+    $('#variant').value='coach';
+    $('#citations').value='Yêu cầu trích chương/trang nếu có';
+    $('#format').value='md';
+    $('#notes').value='Nhấn mạnh ví dụ gần gũi học sinh Việt Nam; thêm checklist 80–20; bài tập 7 ngày.';
+    $$('#sec_terms')[0].checked=true;
+    genOutput(); save();
+  });
+
+  // init
+  load(); genOutput();
+})();
+</script>
+</body>
+</html>
